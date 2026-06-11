@@ -1,0 +1,26 @@
+[package]
+name = "postflop-api"
+version = "0.1.0"
+edition = "2021"
+description = "Actix-web backend API for the postflop-solver engine"
+license = "AGPL-3.0-or-later"
+
+[[bin]]
+name = "postflop-api"
+path = "src/main.rs"
+
+[dependencies]
+postflop-solver = { path = "..", default-features = true }
+
+actix-web = "4"
+actix-cors = "0.7"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+utoipa = { version = "4", features = ["actix_extras"] }
+utoipa-swagger-ui = { version = "6", features = ["actix-web"] }
+
+uuid = { version = "1", features = ["v4", "serde"] }
+log = "0.4"
+env_logger = "0.11"
