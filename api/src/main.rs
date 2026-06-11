@@ -4,12 +4,15 @@
 //! build a game, solve it, then read strategy/EV/equity) as a REST API with an
 //! interactive Swagger UI at `/swagger-ui/`.
 
+mod action_codec;
 mod convert;
 mod error;
 mod export;
 mod handlers;
 mod models;
+mod pio;
 mod state;
+mod tree;
 
 use actix_cors::Cors;
 use actix_web::{web, App, HttpServer};
@@ -41,6 +44,19 @@ use state::AppState;
         handlers::strategy,
         handlers::results,
         handlers::export_node,
+        handlers::chance_report,
+        handlers::export_pio,
+        tree::create_tree,
+        tree::tree_node,
+        tree::tree_play,
+        tree::tree_back_to_root,
+        tree::tree_apply_history,
+        tree::tree_add_bet,
+        tree::tree_remove_node,
+        tree::tree_add_line,
+        tree::tree_remove_line,
+        tree::tree_lines,
+        tree::delete_tree,
     ),
     components(schemas(
         error::ErrorBody,
@@ -62,12 +78,25 @@ use state::AppState;
         models::ResultsResponse,
         models::ExportRequest,
         models::ExportResponse,
+        models::TreeConfigRequest,
+        models::TreeCreatedResponse,
+        models::TreeActionDto,
+        models::TreeNodeInfo,
+        models::AddBetRequest,
+        models::LineRequest,
+        models::TreeHistoryRequest,
+        models::TreeLinesResponse,
+        models::ChanceReportRequest,
+        models::ChanceReportEntry,
+        models::ChanceReportResponse,
     )),
     tags(
         (name = "system", description = "Health and diagnostics"),
         (name = "config", description = "Range validation and game building"),
         (name = "solve", description = "Solve jobs and progress"),
         (name = "game", description = "Tree navigation and results"),
+        (name = "tree", description = "Action-tree editor (UI parity)"),
+        (name = "pio", description = "PioSOLVER config import/export"),
     )
 )]
 struct ApiDoc;
@@ -94,7 +123,38 @@ fn configure(cfg: &mut web::ServiceConfig) {
                 )
                 .route("/game/{id}/strategy", web::get().to(handlers::strategy))
                 .route("/game/{id}/results", web::get().to(handlers::results))
-                .route("/game/{id}/export", web::post().to(handlers::export_node)),
+                .route("/game/{id}/export", web::post().to(handlers::export_node))
+                .route(
+                    "/game/{id}/export-pio",
+                    web::post().to(handlers::export_pio),
+                )
+                .route(
+                    "/game/{id}/chance-report",
+                    web::post().to(handlers::chance_report),
+                )
+                .route("/tree", web::post().to(tree::create_tree))
+                .route("/tree/{id}", web::delete().to(tree::delete_tree))
+                .route("/tree/{id}/node", web::get().to(tree::tree_node))
+                .route("/tree/{id}/play", web::post().to(tree::tree_play))
+                .route(
+                    "/tree/{id}/back-to-root",
+                    web::post().to(tree::tree_back_to_root),
+                )
+                .route(
+                    "/tree/{id}/history",
+                    web::post().to(tree::tree_apply_history),
+                )
+                .route("/tree/{id}/add-bet", web::post().to(tree::tree_add_bet))
+                .route(
+                    "/tree/{id}/remove-node",
+                    web::post().to(tree::tree_remove_node),
+                )
+                .route("/tree/{id}/add-line", web::post().to(tree::tree_add_line))
+                .route(
+                    "/tree/{id}/remove-line",
+                    web::post().to(tree::tree_remove_line),
+                )
+                .route("/tree/{id}/lines", web::get().to(tree::tree_lines)),
         );
 }
 

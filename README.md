@@ -1,95 +1,162 @@
-# postflop-solver
+# Postflop Solver API
 
-> [!IMPORTANT]
-> **As of October 2023, I have started developing a poker solver as a business and have decided to suspend development of this open-source project. See [this issue] for more information.**
+A local REST API (with Swagger) around the [postflop-solver] engine. It exposes
+everything the GUI does - configure ranges and bet trees, solve, read
+strategy/EV/equity, edit the tree, and export results - as HTTP endpoints.
 
-[this issue]: https://github.com/b-inary/postflop-solver/issues/46
+No deployment: it runs on your machine and writes output files locally.
 
----
+[postflop-solver]: https://github.com/b-inary/postflop-solver
 
-An open-source postflop solver library written in Rust
+## Prerequisites
 
-Documentation: https://b-inary.github.io/postflop_solver/postflop_solver/
+Install these once. Each row has a command to confirm it worked.
 
-**Related repositories**
-- Web app (WASM Postflop): https://github.com/b-inary/wasm-postflop
-- Desktop app (Desktop Postflop): https://github.com/b-inary/desktop-postflop
+| Tool | Install                            | Verify            | Expected          |
+|------|------------------------------------|-------------------|-------------------|
+| Rust | [rustup.rs](https://rustup.rs)     | `cargo --version` | `cargo 1.x.x ...` |
+| Git  | [git-scm.com](https://git-scm.com) | `git --version`   | `git version 2.x` |
+| make | preinstalled on macOS/Linux        | `make --version`  | `GNU Make 3.x+`   |
 
-**Note:**
-The primary purpose of this library is to serve as a backend engine for the GUI applications ([WASM Postflop] and [Desktop Postflop]).
-The direct use of this library by the users/developers is not a critical purpose by design.
-Therefore, breaking changes are often made without version changes.
-See [CHANGES.md](CHANGES.md) for details about breaking changes.
+The first build downloads dependencies and may take a few minutes.
 
-[WASM Postflop]: https://github.com/b-inary/wasm-postflop
-[Desktop Postflop]: https://github.com/b-inary/desktop-postflop
-
-## Usage
-
-- `Cargo.toml`
-
-```toml
-[dependencies]
-postflop-solver = { git = "https://github.com/b-inary/postflop-solver" }
-```
-
-- Examples
-
-You can find examples in the [examples](examples) directory.
-
-If you have cloned this repository, you can run the example with the following command:
+## Quick start
 
 ```sh
-$ cargo run --release --example basic
+git clone https://github.com/deeprun-academy/postflop-solver
+cd postflop-solver
+make install   # download dependencies and build (first time: a few minutes)
+make run       # start the server
 ```
 
-## Implementation details
+`make install` gets everything ready; `make run` then starts the server (it also
+builds if needed, so you can skip straight to it). You should see:
 
-- **Algorithm**: The solver uses the state-of-the-art [Discounted CFR] algorithm.
-  Currently, the value of γ is set to 3.0 instead of the 2.0 recommended in the original paper.
-  Also, the solver resets the cumulative strategy when the number of iterations is a power of 4.
-- **Performance**: The solver engine is highly optimized for performance with maintainable code.
-  The engine supports multithreading by default, and it takes full advantage of unsafe Rust in hot spots.
-  The developer reviews the assembly output from the compiler and ensures that SIMD instructions are used as much as possible.
-  Combined with the algorithm described above, the performance surpasses paid solvers such as PioSOLVER and GTO+.
-- **Isomorphism**: The solver does not perform any abstraction.
-  However, isomorphic chances (turn and river deals) are combined into one.
-  For example, if the flop is monotone, the three non-dealt suits are isomorphic, allowing us to skip the calculation for two of the three suits.
-- **Precision**: 32-bit floating-point numbers are used in most places.
-  When calculating summations, temporary values use 64-bit floating-point numbers.
-  There is also a compression option where each game node stores the values by 16-bit integers with a single 32-bit floating-point scaling factor.
-- **Bunching effect**: At the time of writing, this is the only implementation that can handle the bunching effect.
-  It supports up to four folded players (6-max game).
-  The implementation correctly counts the number of card combinations and does not rely on heuristics such as manipulating the probability distribution of the deck.
-  Note, however, that enabling the bunching effect increases the time complexity of the evaluation at the terminal nodes and slows down the computation significantly.
+```text
+Starting on http://127.0.0.1:8080  (Swagger: http://127.0.0.1:8080/swagger-ui/)
+```
 
-[Discounted CFR]: https://arxiv.org/abs/1809.04040
+Open <http://127.0.0.1:8080/swagger-ui/> in a browser. You get an interactive page
+listing every endpoint where you can fill in inputs and click "Execute".
 
-## Crate features
+Stop the server with `Ctrl+C`. Run on another port with `make run PORT=9000`.
 
-- `bincode`: Uses [bincode] crate (2.0.0-rc.3) to serialize and deserialize the `PostFlopGame` struct.
-  This feature is required to save and load the game tree.
-  Enabled by default.
-- `custom-alloc`: Uses custom memory allocator in solving process (only available in nightly Rust).
-  It significantly reduces the number of calls of the default allocator, so it is recommended to use this feature when the default allocator is not so efficient.
-  Note that this feature assumes that, at most, only one instance of `PostFlopGame` is available when solving in a program.
-  Disabled by default.
-- `rayon`: Uses [rayon] crate for parallelization.
-  Enabled by default.
-- `zstd`: Uses [zstd] crate to compress and decompress the game tree.
-  This feature is required to save and load the game tree with compression.
-  Disabled by default.
+## Common commands
 
-[bincode]: https://github.com/bincode-org/bincode
-[rayon]: https://github.com/rayon-rs/rayon
-[zstd]: https://github.com/gyscos/zstd-rs
+| Command | What it does |
+|---------|--------------|
+| `make install` | Download dependencies and build (first-time setup) |
+| `make run` | Build (release) and start the server |
+| `make build` | Build only |
+| `make fmt` | Format the code |
+| `make lint` | Run clippy |
+| `make clean` | Remove build artifacts |
+| `make help` | List all commands |
 
-## License
+## Run without make
 
-Copyright (C) 2022 Wataru Inariba
+```sh
+cargo run --release -p postflop-api
+```
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+Optional environment variables: `API_HOST` (default `127.0.0.1`), `API_PORT`
+(default `8080`), `API_OUTPUT_DIR` (default `output`).
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Affero General Public License for more details.
+## Example: solve a spot end to end
 
-You should have received a copy of the GNU Affero General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+The flow is: build a game, start a solve, poll until done, read results, export.
+Below uses `curl`; you can do the same from the Swagger page.
+
+1. Build a game. Returns a `game_id`.
+
+```sh
+curl -s http://127.0.0.1:8080/api/game/build -H 'content-type: application/json' -d '{
+  "oop_range": "66+,A8s+,AJo+,KQo",
+  "ip_range": "QQ-22,AQs-A2s,ATo+,KJo+",
+  "flop": "Td9d6h", "turn": "Qc",
+  "starting_pot": 200, "effective_stack": 900,
+  "flop_bet_sizes": {"oop": {"bet": "60%", "raise": "2.5x"}, "ip": {"bet": "60%", "raise": "2.5x"}},
+  "turn_bet_sizes": {"oop": {"bet": "60%", "raise": "2.5x"}, "ip": {"bet": "60%", "raise": "2.5x"}},
+  "river_bet_sizes": {"oop": {"bet": "60%", "raise": "2.5x"}, "ip": {"bet": "60%", "raise": "2.5x"}}
+}'
+```
+
+Result (note the `game_id`):
+
+```json
+{"game_id":"<uuid>","memory_usage_bytes":12057768,"oop_num_hands":167,"ip_num_hands":250, ...}
+```
+
+2. Start solving. Returns a `job_id`.
+
+```sh
+curl -s http://127.0.0.1:8080/api/game/<game_id>/solve -H 'content-type: application/json' -d '{"max_iterations": 200}'
+```
+
+Result: `{"job_id":"<uuid>","game_id":"<game_id>"}`
+
+3. Poll the job until `state` is `completed`.
+
+```sh
+curl -s http://127.0.0.1:8080/api/jobs/<job_id>
+```
+
+Result: `{"state":"completed","current_iteration":100,"exploitability":0.91, ...}`
+
+4. Read results and strategy.
+
+```sh
+curl -s "http://127.0.0.1:8080/api/game/<game_id>/results?player=0"
+curl -s http://127.0.0.1:8080/api/game/<game_id>/strategy
+```
+
+Result: per-hand `equity`, `ev`, `weights` plus averages; strategy frequencies
+per action.
+
+5. Export. Files are written under `output/`.
+
+```sh
+curl -s http://127.0.0.1:8080/api/game/<game_id>/export -H 'content-type: application/json' -d '{}'
+curl -s http://127.0.0.1:8080/api/game/<game_id>/export-pio -H 'content-type: application/json' -d '{}'
+```
+
+Result: `{"path":"output/<name>.csv", ...}` - a strategy CSV and a PIO-format
+config file in `output/`.
+
+## API reference
+
+Full schema and a "try it" form live at `/swagger-ui/`. Summary:
+
+| Group | Endpoints |
+|-------|-----------|
+| system | `GET /health` |
+| config | `POST /api/range/validate`, `POST /api/game/build`, `DELETE /api/game/{id}` |
+| solve | `POST /api/game/{id}/solve`, `GET /api/jobs/{id}`, `DELETE /api/jobs/{id}` |
+| game | `node`, `play`, `history`, `back-to-root`, `strategy`, `results`, `chance-report`, `export`, `export-pio` |
+| tree | `POST /api/tree`, plus `node`, `play`, `history`, `back-to-root`, `add-bet`, `remove-node`, `add-line`, `remove-line`, `lines`, `DELETE` |
+
+## Output files
+
+Written to `output/` (override with `API_OUTPUT_DIR`):
+
+| File | From | Format |
+|------|------|--------|
+| `*.csv` | `export` | Per-hand strategy, EV, equity, weight |
+| `*.txt` | `export-pio` | PioSOLVER config block (`#Key#Value`) |
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `cargo: command not found` | Install Rust from <https://rustup.rs>, then reopen the terminal |
+| `Address already in use` | Port 8080 is taken; run `make run PORT=9000` |
+| Build fails on `bincode` | Run `cargo clean` then `make build` (the version is pinned in `Cargo.toml`) |
+| Solve never finishes | Lower `max_iterations`, or raise `target_exploitability` in the solve request |
+| Out of memory on big trees | Use smaller ranges/bet sizes, or set `"compression": true` in the solve request |
+| `409 memory not allocated` | Solve the game before navigating or reading strategy |
+
+## About
+
+This repository adds a backend API (the `api/` crate) on top of the
+open-source [postflop-solver] library. The solver engine and its license
+(AGPL-3.0) are unchanged; see [LICENSE](LICENSE).

@@ -1,2 +1,6 @@
 /target
 Cargo.lock
+
+# API output files and PioSOLVER sample files (large / local-only)
+/output
+*.cfr

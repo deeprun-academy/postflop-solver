@@ -35,7 +35,7 @@ pub struct RangeValidation {
 /// Bet and raise size options for one player on one street.
 ///
 /// Strings use the solver format, e.g. bet `"60%, e, a"` and raise `"2.5x"`.
-#[derive(Debug, Clone, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct BetSizesDto {
     /// Bet size options (comma-separated).
     #[schema(example = "60%, e, a")]
@@ -47,7 +47,7 @@ pub struct BetSizesDto {
 }
 
 /// Bet sizes for both players on one street.
-#[derive(Debug, Clone, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct StreetBetSizes {
     /// Out-of-position player's bet sizes.
     pub oop: BetSizesDto,
@@ -70,7 +70,7 @@ fn default_merging_threshold() -> f64 {
 }
 
 /// Full configuration to build a game tree. Combines card and tree settings.
-#[derive(Debug, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct BuildGameRequest {
     /// OOP player range string.
     #[schema(example = "66+,A8s+,A5s-A4s,AJo+,K9s+,KQo,QTs+,JTs")]
@@ -124,6 +124,15 @@ pub struct BuildGameRequest {
     /// Merge close bet sizes within this threshold.
     #[serde(default = "default_merging_threshold")]
     pub merging_threshold: f64,
+
+    /// Manual tree edits: extra action lines to add, each a list of action
+    /// tokens (`F`/`X`/`C`/`B<amt>`/`R<amt>`/`A<amt>`). Usually produced by the
+    /// tree editor endpoints.
+    #[serde(default)]
+    pub added_lines: Vec<Vec<String>>,
+    /// Manual tree edits: action lines to remove (same token format).
+    #[serde(default)]
+    pub removed_lines: Vec<Vec<String>>,
 }
 
 /// Result of building a game tree.
@@ -218,6 +227,10 @@ pub struct NodeInfo {
     pub possible_cards: Vec<String>,
     /// Action history from the root to this node.
     pub history: Vec<usize>,
+    /// Total chips each player has put in so far [OOP, IP].
+    pub total_bet_amount: [i32; 2],
+    /// Pot size from each player's perspective [OOP, IP].
+    pub pot: [i32; 2],
 }
 
 /// Request to play an action (or deal a card at a chance node).
@@ -292,4 +305,137 @@ pub struct ExportResponse {
     pub format: String,
     /// Number of hand rows written.
     pub rows: usize,
+}
+
+// ---------------------------------------------------------------------------
+// Tree editor (UI parity)
+// ---------------------------------------------------------------------------
+
+/// Tree-only configuration for the action-tree editor (no ranges/cards).
+#[derive(Debug, Deserialize, ToSchema)]
+pub struct TreeConfigRequest {
+    /// Street where action starts: `flop`, `turn`, or `river`.
+    #[schema(example = "turn")]
+    pub initial_state: String,
+    pub starting_pot: i32,
+    pub effective_stack: i32,
+    #[serde(default)]
+    pub rake_rate: f64,
+    #[serde(default)]
+    pub rake_cap: f64,
+    pub flop_bet_sizes: StreetBetSizes,
+    pub turn_bet_sizes: StreetBetSizes,
+    pub river_bet_sizes: StreetBetSizes,
+    #[serde(default)]
+    pub turn_donk_sizes: Option<String>,
+    #[serde(default)]
+    pub river_donk_sizes: Option<String>,
+    #[serde(default = "default_add_allin_threshold")]
+    pub add_allin_threshold: f64,
+    #[serde(default = "default_force_allin_threshold")]
+    pub force_allin_threshold: f64,
+    #[serde(default = "default_merging_threshold")]
+    pub merging_threshold: f64,
+}
+
+/// Response when a tree is created.
+#[derive(Debug, Serialize, ToSchema)]
+pub struct TreeCreatedResponse {
+    pub tree_id: String,
+}
+
+/// A single available action at a tree node, with both a label and a token.
+#[derive(Debug, Serialize, ToSchema)]
+pub struct TreeActionDto {
+    pub index: usize,
+    /// Human-readable label, e.g. `"Bet(120)"`.
+    pub action: String,
+    /// Compact token used in lines, e.g. `"B120"`.
+    pub token: String,
+}
+
+/// State of a node in the action tree.
+#[derive(Debug, Serialize, ToSchema)]
+pub struct TreeNodeInfo {
+    pub tree_id: String,
+    pub is_terminal: bool,
+    pub is_chance: bool,
+    pub available_actions: Vec<TreeActionDto>,
+    /// Total chips each player has put in so far [OOP, IP].
+    pub total_bet_amount: [i32; 2],
+}
+
+/// Add a custom bet/raise action at the current tree node.
+#[derive(Debug, Deserialize, ToSchema)]
+pub struct AddBetRequest {
+    /// Bet/raise amount in chips.
+    pub amount: i32,
+    /// True to add a raise, false to add a bet.
+    #[serde(default)]
+    pub is_raise: bool,
+}
+
+/// A line: an ordered list of action tokens from the root.
+#[derive(Debug, Deserialize, ToSchema)]
+pub struct LineRequest {
+    /// Action tokens, e.g. `["X", "B120"]`.
+    pub line: Vec<String>,
+}
+
+/// Navigate the tree by applying a line of action tokens from the root.
+#[derive(Debug, Deserialize, ToSchema)]
+pub struct TreeHistoryRequest {
+    /// Action tokens from the root, e.g. `["X", "B120"]`. Empty = root.
+    #[serde(default)]
+    pub line: Vec<String>,
+}
+
+/// Lines that have been manually added/removed, plus invalid terminals.
+#[derive(Debug, Serialize, ToSchema)]
+pub struct TreeLinesResponse {
+    pub added_lines: Vec<Vec<String>>,
+    pub removed_lines: Vec<Vec<String>>,
+    pub invalid_terminals: Vec<Vec<String>>,
+}
+
+// ---------------------------------------------------------------------------
+// Chance / board report (UI parity)
+// ---------------------------------------------------------------------------
+
+/// Request for a chance report at the current chance node.
+#[derive(Debug, Deserialize, ToSchema)]
+pub struct ChanceReportRequest {
+    /// Optional actions (by index) to play after each dealt card before
+    /// measuring. Empty measures the node immediately after the card is dealt.
+    #[serde(default)]
+    pub append: Vec<usize>,
+}
+
+/// Per-card aggregate report at a chance node.
+#[derive(Debug, Serialize, ToSchema)]
+pub struct ChanceReportEntry {
+    /// Card string, e.g. `"7s"`.
+    pub card: String,
+    /// `empty` if either player has no combos left, else `not_empty`.
+    pub status: String,
+    /// Remaining combos [OOP, IP].
+    pub combos: [f64; 2],
+    /// Range-weighted average equity [OOP, IP].
+    pub equity: [f64; 2],
+    /// Range-weighted average EV in chips [OOP, IP].
+    pub ev: [f64; 2],
+    /// Equity realization (EV / (pot * equity)) [OOP, IP].
+    pub eqr: [f64; 2],
+    /// Average strategy frequency per action for the player to act after the
+    /// card (length = number of actions; empty if not applicable).
+    pub strategy: Vec<f64>,
+}
+
+/// Full chance report across all dealable cards.
+#[derive(Debug, Serialize, ToSchema)]
+pub struct ChanceReportResponse {
+    /// Action labels for the strategy frequencies in each entry.
+    pub actions: Vec<String>,
+    /// One entry per dealable card.
+    pub cards: Vec<ChanceReportEntry>,
 }

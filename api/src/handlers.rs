@@ -7,7 +7,9 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 use uuid::Uuid;
 
-use crate::convert::{action_to_string, board_to_strings, build_configs, cards_from_mask};
+use crate::convert::{
+    action_to_string, apply_lines, board_to_strings, build_configs, cards_from_mask,
+};
 use crate::error::{ApiError, ApiResult};
 use crate::export::{node_strategy_csv, sanitize_filename};
 use crate::models::*;
@@ -95,10 +97,18 @@ pub async fn build_game(
     state: web::Data<AppState>,
     body: web::Json<BuildGameRequest>,
 ) -> ApiResult<HttpResponse> {
-    let (card_config, tree_config) = build_configs(&body)?;
+    let response = build_and_store(&state, body.into_inner())?;
+    Ok(HttpResponse::Ok().json(response))
+}
 
-    let action_tree = ActionTree::new(tree_config)
+/// Build a game from a request, store it, and return the build response.
+/// Shared by the build endpoint and the PIO import endpoint.
+fn build_and_store(state: &AppState, req: BuildGameRequest) -> ApiResult<BuildGameResponse> {
+    let (card_config, tree_config) = build_configs(&req)?;
+
+    let mut action_tree = ActionTree::new(tree_config)
         .map_err(|e| ApiError::BadRequest(format!("invalid tree config: {e}")))?;
+    apply_lines(&mut action_tree, &req.added_lines, &req.removed_lines)?;
     let game = PostFlopGame::with_config(card_config, action_tree)
         .map_err(|e| ApiError::BadRequest(format!("failed to build game: {e}")))?;
 
@@ -106,15 +116,15 @@ pub async fn build_game(
     let oop_num_hands = game.private_cards(0).len();
     let ip_num_hands = game.private_cards(1).len();
 
-    let id = state.insert_game(game);
+    let id = state.insert_game(game, req);
 
-    Ok(HttpResponse::Ok().json(BuildGameResponse {
+    Ok(BuildGameResponse {
         game_id: id.to_string(),
         memory_usage_bytes: mem,
         memory_usage_compressed_bytes: mem_compressed,
         oop_num_hands,
         ip_num_hands,
-    }))
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -203,7 +213,9 @@ fn run_solve(
     compression: bool,
 ) {
     let mut entry = lock_ignore_poison(shared);
-    let GameEntry { game, allocated } = &mut *entry;
+    let GameEntry {
+        game, allocated, ..
+    } = &mut *entry;
 
     // Defensive: if another solve already finished this game (double-spawn race),
     // do not re-run `finalize`, which panics on an already-solved game.
@@ -346,6 +358,13 @@ pub async fn node_info(
         })
         .collect();
 
+    let total_bet_amount = game.total_bet_amount();
+    let pot_base = game.tree_config().starting_pot + total_bet_amount.iter().min().unwrap();
+    let pot = [
+        pot_base + total_bet_amount[0],
+        pot_base + total_bet_amount[1],
+    ];
+
     Ok(HttpResponse::Ok().json(NodeInfo {
         game_id: raw,
         is_terminal,
@@ -355,6 +374,8 @@ pub async fn node_info(
         available_actions,
         possible_cards: cards_from_mask(game.possible_cards()),
         history: game.history().to_vec(),
+        total_bet_amount,
+        pot,
     }))
 }
 
@@ -636,5 +657,192 @@ pub async fn export_node(
         filename,
         format: "csv".to_string(),
         rows,
+    }))
+}
+
+/// Chance/board report: for each dealable card at the current chance node,
+/// aggregate combos, equity, EV, EQR and the next player's average strategy.
+#[utoipa::path(
+    post, path = "/api/game/{id}/chance-report", tag = "game",
+    params(("id" = String, Path, description = "Game id")),
+    request_body = ChanceReportRequest,
+    responses(
+        (status = 200, description = "Per-card report", body = ChanceReportResponse),
+        (status = 409, description = "Not solved or not at a chance node", body = crate::error::ErrorBody),
+    )
+)]
+pub async fn chance_report(
+    state: web::Data<AppState>,
+    path: web::Path<String>,
+    body: web::Json<ChanceReportRequest>,
+) -> ApiResult<HttpResponse> {
+    let raw = path.into_inner();
+    let shared = game_or_404(&state, &raw)?;
+    let mut entry = lock_ignore_poison(&shared);
+
+    if !entry.game.is_solved() {
+        return Err(ApiError::Conflict("game is not solved yet".into()));
+    }
+    if !entry.game.is_chance_node() {
+        return Err(ApiError::Conflict(
+            "navigate to a chance node to get a chance report".into(),
+        ));
+    }
+
+    let game = &mut entry.game;
+    let history = game.history().to_vec();
+    let possible = game.possible_cards();
+    let starting_pot = game.tree_config().starting_pot;
+
+    let trunc = |&w: &f32| if w < 0.0005 { 0.0 } else { w };
+    let mut action_labels: Vec<String> = Vec::new();
+    let mut cards = Vec::new();
+
+    for card in 0u8..52 {
+        if possible & (1u64 << card) == 0 {
+            continue;
+        }
+
+        game.play(card as usize);
+        for &a in &body.append {
+            game.play(a);
+        }
+
+        let weights = [
+            game.weights(0).iter().map(trunc).collect::<Vec<_>>(),
+            game.weights(1).iter().map(trunc).collect::<Vec<_>>(),
+        ];
+        let combos = [
+            weights[0].iter().map(|&w| w as f64).sum::<f64>(),
+            weights[1].iter().map(|&w| w as f64).sum::<f64>(),
+        ];
+        let is_empty = [
+            weights[0].iter().all(|&w| w == 0.0),
+            weights[1].iter().all(|&w| w == 0.0),
+        ];
+
+        game.cache_normalized_weights();
+        let norm = [
+            game.normalized_weights(0).to_vec(),
+            game.normalized_weights(1).to_vec(),
+        ];
+
+        // Average strategy of the player to act after the card.
+        let mut strategy = Vec::new();
+        if !game.is_terminal_node() && !game.is_chance_node() {
+            let cp = game.current_player();
+            if !is_empty[cp] {
+                let strat = game.strategy();
+                let num_hands = game.private_cards(cp).len();
+                let ws: &[f32] = if is_empty[cp ^ 1] {
+                    &weights[cp]
+                } else {
+                    &norm[cp]
+                };
+                let num_actions = game.available_actions().len();
+                for action in 0..num_actions {
+                    let slice = &strat[action * num_hands..(action + 1) * num_hands];
+                    strategy.push(compute_average(slice, ws) as f64);
+                }
+                if action_labels.is_empty() {
+                    action_labels = game
+                        .available_actions()
+                        .iter()
+                        .map(action_to_string)
+                        .collect();
+                }
+            }
+        }
+
+        let card_str = card_to_string(card).unwrap_or_else(|_| card.to_string());
+
+        if is_empty[0] || is_empty[1] {
+            cards.push(ChanceReportEntry {
+                card: card_str,
+                status: "empty".to_string(),
+                combos,
+                equity: [0.0, 0.0],
+                ev: [0.0, 0.0],
+                eqr: [0.0, 0.0],
+                strategy,
+            });
+            game.apply_history(&history);
+            continue;
+        }
+
+        let total_bet = game.total_bet_amount();
+        let pot_base = starting_pot + total_bet.iter().min().unwrap();
+        let mut equity = [0.0; 2];
+        let mut ev = [0.0; 2];
+        let mut eqr = [0.0; 2];
+        for player in 0..2 {
+            let pot = (pot_base + total_bet[player]) as f64;
+            let eq = compute_average(&game.equity(player), &norm[player]) as f64;
+            let ev_val = compute_average(&game.expected_values(player), &norm[player]) as f64;
+            equity[player] = eq;
+            ev[player] = ev_val;
+            eqr[player] = if eq > 0.0 { ev_val / (pot * eq) } else { 0.0 };
+        }
+
+        cards.push(ChanceReportEntry {
+            card: card_str,
+            status: "not_empty".to_string(),
+            combos,
+            equity,
+            ev,
+            eqr,
+            strategy,
+        });
+
+        game.apply_history(&history);
+    }
+
+    Ok(HttpResponse::Ok().json(ChanceReportResponse {
+        actions: action_labels,
+        cards,
+    }))
+}
+
+/// Export the game's configuration as a PioSOLVER config block to a local file.
+#[utoipa::path(
+    post, path = "/api/game/{id}/export-pio", tag = "pio",
+    params(("id" = String, Path, description = "Game id")),
+    request_body = ExportRequest,
+    responses(
+        (status = 200, description = "PIO config written", body = ExportResponse),
+        (status = 404, description = "Game not found", body = crate::error::ErrorBody),
+    )
+)]
+pub async fn export_pio(
+    state: web::Data<AppState>,
+    path: web::Path<String>,
+    body: web::Json<ExportRequest>,
+) -> ApiResult<HttpResponse> {
+    let raw = path.into_inner();
+    let shared = game_or_404(&state, &raw)?;
+    let entry = lock_ignore_poison(&shared);
+
+    let text = crate::pio::to_pio_config(&entry.request);
+
+    let filename = match &body.filename {
+        Some(name) => {
+            if name.ends_with(".txt") {
+                name.clone()
+            } else {
+                format!("{name}.txt")
+            }
+        }
+        None => format!("{}.txt", sanitize_filename(&entry.request.flop)),
+    };
+
+    let full_path = state.output_dir.join(&filename);
+    std::fs::write(&full_path, text)
+        .map_err(|e| ApiError::Internal(format!("failed to write file: {e}")))?;
+
+    Ok(HttpResponse::Ok().json(ExportResponse {
+        path: full_path.to_string_lossy().to_string(),
+        filename,
+        format: "pio".to_string(),
+        rows: 0,
     }))
 }
