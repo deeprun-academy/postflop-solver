@@ -1,0 +1,50 @@
+{
+  "scenario": 2,
+  "scenario_name": "flop_multisize_raise",
+  "id": 8,
+  "board": "Qh Jh 9s",
+  "config": {
+    "oop_range": "99+,AJs+,KQs,AQo+",
+    "ip_range": "TT+,AQs+,AKo",
+    "starting_pot": 50,
+    "effective_stack": 500,
+    "flop_bet": "33%, 75%",
+    "turn_bet": "50%",
+    "river_bet": "75%",
+    "raise": "3x"
+  },
+  "solve": {
+    "max_iterations": 100,
+    "iterations_run": 100,
+    "exploitability": 0.6151,
+    "state": "completed"
+  },
+  "root": {
+    "player": 0,
+    "actions": [
+      "Check",
+      "Bet(17)",
+      "Bet(38)"
+    ],
+    "strategy_avg": {
+      "Check": 0.9524,
+      "Bet(17)": 0.0387,
+      "Bet(38)": 0.0089
+    }
+  },
+  "results": {
+    "oop": {
+      "avg_equity": 0.5017,
+      "avg_ev": 21.35
+    },
+    "ip": {
+      "avg_equity": 0.4983,
+      "avg_ev": 28.65
+    }
+  },
+  "verification": {
+    "oracle": "library (solve_oracle)",
+    "matches": true,
+    "diffs": []
+  }
+}

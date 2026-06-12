@@ -1,0 +1,50 @@
+{
+  "scenario": 4,
+  "scenario_name": "river_overbet_allin",
+  "id": 1,
+  "board": "Td 9d 6h Qc 2c",
+  "config": {
+    "oop_range": "TT+,AJs+,KQo+",
+    "ip_range": "JJ+,AQs+,AKo",
+    "starting_pot": 200,
+    "effective_stack": 300,
+    "flop_bet": "75%, a",
+    "turn_bet": "75%, a",
+    "river_bet": "75%, a",
+    "raise": null
+  },
+  "solve": {
+    "max_iterations": 100,
+    "iterations_run": 50,
+    "exploitability": 0.523,
+    "state": "completed"
+  },
+  "root": {
+    "player": 0,
+    "actions": [
+      "Check",
+      "Bet(150)",
+      "AllIn(300)"
+    ],
+    "strategy_avg": {
+      "Check": 0.7929,
+      "Bet(150)": 0.1581,
+      "AllIn(300)": 0.049
+    }
+  },
+  "results": {
+    "oop": {
+      "avg_equity": 0.5118,
+      "avg_ev": 100.26
+    },
+    "ip": {
+      "avg_equity": 0.4882,
+      "avg_ev": 99.74
+    }
+  },
+  "verification": {
+    "oracle": "library (solve_oracle)",
+    "matches": true,
+    "diffs": []
+  }
+}

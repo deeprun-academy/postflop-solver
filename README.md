@@ -47,6 +47,7 @@ Stop the server with `Ctrl+C`. Run on another port with `make run PORT=9000`.
 |---------|--------------|
 | `make install` | Download dependencies and build (first-time setup) |
 | `make run` | Build (release) and start the server |
+| `make automate <N>` | Batch-solve scenario N (1-5) and verify vs the library |
 | `make build` | Build only |
 | `make fmt` | Format the code |
 | `make lint` | Run clippy |
@@ -122,6 +123,31 @@ curl -s http://127.0.0.1:8080/api/game/<game_id>/export-pio -H 'content-type: ap
 
 Result: `{"path":"output/<name>.csv", ...}` - a strategy CSV and a PIO-format
 config file in `output/`.
+
+## Batch automation
+
+Solve many spots and write one JSON file each with a single command. Each spot is
+also re-solved through the library and the two are diffed, so the output is
+self-verifying.
+
+```sh
+make automate 1     # scenario 1 (1-5; defaults to 1)
+```
+
+Scenarios:
+
+| # | Name | Spots |
+|---|------|-------|
+| 1 | flop_cbet_single (SRP flop c-bet, 50%) | 20 |
+| 2 | flop_multisize_raise (two sizes + 3x raise) | 10 |
+| 3 | turn_barrel (20 turn cards + donk) | 20 |
+| 4 | river_overbet_allin (75% + all-in) | 20 |
+| 5 | 3bet_deep (deep, two sizes + raise) | 8 |
+
+Output goes to `solutions/scenario_<N>/solution_NN.json` plus a `summary.json`
+with the match verdict. Each file includes a `verification` block confirming it
+matches the library. See [docs/automation-report.md](docs/automation-report.md)
+for how it works and the full results.
 
 ## API reference
 

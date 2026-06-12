@@ -1,0 +1,48 @@
+{
+  "scenario": 3,
+  "scenario_name": "turn_barrel",
+  "id": 6,
+  "board": "Td 9d 6h 3d",
+  "config": {
+    "oop_range": "88+,ATs+,KQs,AJo+",
+    "ip_range": "99+,AQs+,AKo,KQs",
+    "starting_pot": 120,
+    "effective_stack": 400,
+    "flop_bet": "66%",
+    "turn_bet": "66%",
+    "river_bet": "66%",
+    "raise": null
+  },
+  "solve": {
+    "max_iterations": 100,
+    "iterations_run": 90,
+    "exploitability": 0.4224,
+    "state": "completed"
+  },
+  "root": {
+    "player": 0,
+    "actions": [
+      "Check",
+      "Bet(79)"
+    ],
+    "strategy_avg": {
+      "Check": 0.8815,
+      "Bet(79)": 0.1185
+    }
+  },
+  "results": {
+    "oop": {
+      "avg_equity": 0.3967,
+      "avg_ev": 41.79
+    },
+    "ip": {
+      "avg_equity": 0.6033,
+      "avg_ev": 78.21
+    }
+  },
+  "verification": {
+    "oracle": "library (solve_oracle)",
+    "matches": true,
+    "diffs": []
+  }
+}

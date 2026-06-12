@@ -1,0 +1,970 @@
+{
+  "scenario": 3,
+  "name": "turn_barrel",
+  "count": 20,
+  "matches": 20,
+  "verdict": "ALL MATCH (no drift)",
+  "elapsed_seconds": 5.6,
+  "solutions": [
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 1,
+      "board": "Td 9d 6h 2c",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5639,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9429,
+          "Bet(79)": 0.0571
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3818,
+          "avg_ev": 37.69
+        },
+        "ip": {
+          "avg_equity": 0.6182,
+          "avg_ev": 82.31
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 2,
+      "board": "Td 9d 6h 2d",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.4224,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.8815,
+          "Bet(79)": 0.1185
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3967,
+          "avg_ev": 41.79
+        },
+        "ip": {
+          "avg_equity": 0.6033,
+          "avg_ev": 78.21
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 3,
+      "board": "Td 9d 6h 2h",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 80,
+        "exploitability": 0.5606,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9254,
+          "Bet(79)": 0.0746
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3825,
+          "avg_ev": 38.16
+        },
+        "ip": {
+          "avg_equity": 0.6175,
+          "avg_ev": 81.84
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 4,
+      "board": "Td 9d 6h 2s",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5639,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9429,
+          "Bet(79)": 0.0571
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3818,
+          "avg_ev": 37.69
+        },
+        "ip": {
+          "avg_equity": 0.6182,
+          "avg_ev": 82.31
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 5,
+      "board": "Td 9d 6h 3c",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5639,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9429,
+          "Bet(79)": 0.0571
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3818,
+          "avg_ev": 37.69
+        },
+        "ip": {
+          "avg_equity": 0.6182,
+          "avg_ev": 82.31
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 6,
+      "board": "Td 9d 6h 3d",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.4224,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.8815,
+          "Bet(79)": 0.1185
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3967,
+          "avg_ev": 41.79
+        },
+        "ip": {
+          "avg_equity": 0.6033,
+          "avg_ev": 78.21
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 7,
+      "board": "Td 9d 6h 3h",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 80,
+        "exploitability": 0.5606,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9254,
+          "Bet(79)": 0.0746
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3825,
+          "avg_ev": 38.16
+        },
+        "ip": {
+          "avg_equity": 0.6175,
+          "avg_ev": 81.84
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 8,
+      "board": "Td 9d 6h 3s",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5639,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9429,
+          "Bet(79)": 0.0571
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3818,
+          "avg_ev": 37.69
+        },
+        "ip": {
+          "avg_equity": 0.6182,
+          "avg_ev": 82.31
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 9,
+      "board": "Td 9d 6h 4c",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5639,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9429,
+          "Bet(79)": 0.0571
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3818,
+          "avg_ev": 37.69
+        },
+        "ip": {
+          "avg_equity": 0.6182,
+          "avg_ev": 82.31
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 10,
+      "board": "Td 9d 6h 4d",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.4224,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.8815,
+          "Bet(79)": 0.1185
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3967,
+          "avg_ev": 41.79
+        },
+        "ip": {
+          "avg_equity": 0.6033,
+          "avg_ev": 78.21
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 11,
+      "board": "Td 9d 6h 4h",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 80,
+        "exploitability": 0.5606,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9254,
+          "Bet(79)": 0.0746
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3825,
+          "avg_ev": 38.16
+        },
+        "ip": {
+          "avg_equity": 0.6175,
+          "avg_ev": 81.84
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 12,
+      "board": "Td 9d 6h 4s",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5639,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9429,
+          "Bet(79)": 0.0571
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3818,
+          "avg_ev": 37.69
+        },
+        "ip": {
+          "avg_equity": 0.6182,
+          "avg_ev": 82.31
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 13,
+      "board": "Td 9d 6h 5c",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5639,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9429,
+          "Bet(79)": 0.0571
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3818,
+          "avg_ev": 37.69
+        },
+        "ip": {
+          "avg_equity": 0.6182,
+          "avg_ev": 82.31
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 14,
+      "board": "Td 9d 6h 5d",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.4224,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.8815,
+          "Bet(79)": 0.1185
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3967,
+          "avg_ev": 41.79
+        },
+        "ip": {
+          "avg_equity": 0.6033,
+          "avg_ev": 78.21
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 15,
+      "board": "Td 9d 6h 5h",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 80,
+        "exploitability": 0.5606,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9254,
+          "Bet(79)": 0.0746
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3825,
+          "avg_ev": 38.16
+        },
+        "ip": {
+          "avg_equity": 0.6175,
+          "avg_ev": 81.84
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 16,
+      "board": "Td 9d 6h 5s",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5639,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9429,
+          "Bet(79)": 0.0571
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3818,
+          "avg_ev": 37.69
+        },
+        "ip": {
+          "avg_equity": 0.6182,
+          "avg_ev": 82.31
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 17,
+      "board": "Td 9d 6h 6c",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.4549,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9913,
+          "Bet(79)": 0.0087
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3875,
+          "avg_ev": 37.48
+        },
+        "ip": {
+          "avg_equity": 0.6125,
+          "avg_ev": 82.52
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 18,
+      "board": "Td 9d 6h 6d",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.5807,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9939,
+          "Bet(79)": 0.0061
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3968,
+          "avg_ev": 39.35
+        },
+        "ip": {
+          "avg_equity": 0.6032,
+          "avg_ev": 80.65
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 19,
+      "board": "Td 9d 6h 6s",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 90,
+        "exploitability": 0.4549,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9913,
+          "Bet(79)": 0.0087
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3875,
+          "avg_ev": 37.48
+        },
+        "ip": {
+          "avg_equity": 0.6125,
+          "avg_ev": 82.52
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 3,
+      "scenario_name": "turn_barrel",
+      "id": 20,
+      "board": "Td 9d 6h 7c",
+      "config": {
+        "oop_range": "88+,ATs+,KQs,AJo+",
+        "ip_range": "99+,AQs+,AKo,KQs",
+        "starting_pot": 120,
+        "effective_stack": 400,
+        "flop_bet": "66%",
+        "turn_bet": "66%",
+        "river_bet": "66%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 100,
+        "iterations_run": 80,
+        "exploitability": 0.558,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(79)"
+        ],
+        "strategy_avg": {
+          "Check": 0.6969,
+          "Bet(79)": 0.3031
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4398,
+          "avg_ev": 55.87
+        },
+        "ip": {
+          "avg_equity": 0.5602,
+          "avg_ev": 64.13
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    }
+  ]
+}

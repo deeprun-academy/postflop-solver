@@ -1,0 +1,50 @@
+{
+  "scenario": 5,
+  "scenario_name": "3bet_deep",
+  "id": 2,
+  "board": "As Ks Qs",
+  "config": {
+    "oop_range": "QQ+,AKs,AKo,AQs",
+    "ip_range": "KK+,AKs,AQs",
+    "starting_pot": 100,
+    "effective_stack": 600,
+    "flop_bet": "33%, 75%",
+    "turn_bet": "60%",
+    "river_bet": "75%",
+    "raise": "2.5x"
+  },
+  "solve": {
+    "max_iterations": 90,
+    "iterations_run": 90,
+    "exploitability": 4.0509,
+    "state": "completed"
+  },
+  "root": {
+    "player": 0,
+    "actions": [
+      "Check",
+      "Bet(33)",
+      "Bet(75)"
+    ],
+    "strategy_avg": {
+      "Check": 0.9674,
+      "Bet(33)": 0.0302,
+      "Bet(75)": 0.0025
+    }
+  },
+  "results": {
+    "oop": {
+      "avg_equity": 0.469,
+      "avg_ev": 29.3
+    },
+    "ip": {
+      "avg_equity": 0.531,
+      "avg_ev": 70.7
+    }
+  },
+  "verification": {
+    "oracle": "library (solve_oracle)",
+    "matches": true,
+    "diffs": []
+  }
+}

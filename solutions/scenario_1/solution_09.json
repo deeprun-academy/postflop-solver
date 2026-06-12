@@ -1,0 +1,48 @@
+{
+  "scenario": 1,
+  "scenario_name": "flop_cbet_single",
+  "id": 9,
+  "board": "6s 5h 4c",
+  "config": {
+    "oop_range": "99+,AJs+,KQs,AQo+",
+    "ip_range": "TT+,AQs+,AKo",
+    "starting_pot": 60,
+    "effective_stack": 500,
+    "flop_bet": "50%",
+    "turn_bet": "50%",
+    "river_bet": "50%",
+    "raise": null
+  },
+  "solve": {
+    "max_iterations": 120,
+    "iterations_run": 100,
+    "exploitability": 0.2906,
+    "state": "completed"
+  },
+  "root": {
+    "player": 0,
+    "actions": [
+      "Check",
+      "Bet(30)"
+    ],
+    "strategy_avg": {
+      "Check": 0.9948,
+      "Bet(30)": 0.0052
+    }
+  },
+  "results": {
+    "oop": {
+      "avg_equity": 0.4087,
+      "avg_ev": 18.07
+    },
+    "ip": {
+      "avg_equity": 0.5913,
+      "avg_ev": 41.93
+    }
+  },
+  "verification": {
+    "oracle": "library (solve_oracle)",
+    "matches": true,
+    "diffs": []
+  }
+}

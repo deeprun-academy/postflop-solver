@@ -1,0 +1,970 @@
+{
+  "scenario": 1,
+  "name": "flop_cbet_single",
+  "count": 20,
+  "matches": 20,
+  "verdict": "ALL MATCH (no drift)",
+  "elapsed_seconds": 51.1,
+  "solutions": [
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 1,
+      "board": "Td 9d 6h",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2156,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.732,
+          "Bet(30)": 0.268
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4395,
+          "avg_ev": 25.89
+        },
+        "ip": {
+          "avg_equity": 0.5605,
+          "avg_ev": 34.11
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 2,
+      "board": "As Ks Qs",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2247,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9997,
+          "Bet(30)": 0.0003
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4276,
+          "avg_ev": 18.43
+        },
+        "ip": {
+          "avg_equity": 0.5724,
+          "avg_ev": 41.57
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 3,
+      "board": "7h 7d 2c",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2875,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9954,
+          "Bet(30)": 0.0046
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.406,
+          "avg_ev": 17.94
+        },
+        "ip": {
+          "avg_equity": 0.594,
+          "avg_ev": 42.06
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 4,
+      "board": "Kh Qd 5s",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2366,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9326,
+          "Bet(30)": 0.0674
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4276,
+          "avg_ev": 23.48
+        },
+        "ip": {
+          "avg_equity": 0.5724,
+          "avg_ev": 36.52
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 5,
+      "board": "9c 8c 7d",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2306,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.6264,
+          "Bet(30)": 0.3736
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4462,
+          "avg_ev": 27.1
+        },
+        "ip": {
+          "avg_equity": 0.5538,
+          "avg_ev": 32.9
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 6,
+      "board": "Ad 7c 2h",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 60,
+        "exploitability": 0.2638,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9831,
+          "Bet(30)": 0.0169
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4583,
+          "avg_ev": 25.94
+        },
+        "ip": {
+          "avg_equity": 0.5417,
+          "avg_ev": 34.06
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 7,
+      "board": "Js Ts 4d",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2317,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.8459,
+          "Bet(30)": 0.1541
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4169,
+          "avg_ev": 19.22
+        },
+        "ip": {
+          "avg_equity": 0.5831,
+          "avg_ev": 40.78
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 8,
+      "board": "Qh Jh 9s",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2682,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.6731,
+          "Bet(30)": 0.3269
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.5017,
+          "avg_ev": 24.97
+        },
+        "ip": {
+          "avg_equity": 0.4983,
+          "avg_ev": 35.03
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 9,
+      "board": "6s 5h 4c",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 100,
+        "exploitability": 0.2906,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9948,
+          "Bet(30)": 0.0052
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4087,
+          "avg_ev": 18.07
+        },
+        "ip": {
+          "avg_equity": 0.5913,
+          "avg_ev": 41.93
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 10,
+      "board": "Ac Kh 7d",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 50,
+        "exploitability": 0.2866,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9973,
+          "Bet(30)": 0.0027
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4548,
+          "avg_ev": 23.45
+        },
+        "ip": {
+          "avg_equity": 0.5452,
+          "avg_ev": 36.55
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 11,
+      "board": "2c 2d 9h",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 100,
+        "exploitability": 0.2655,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.6973,
+          "Bet(30)": 0.3027
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4405,
+          "avg_ev": 26.74
+        },
+        "ip": {
+          "avg_equity": 0.5595,
+          "avg_ev": 33.26
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 12,
+      "board": "Kd Jc 8s",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 80,
+        "exploitability": 0.298,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9999,
+          "Bet(30)": 0.0001
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3973,
+          "avg_ev": 19.67
+        },
+        "ip": {
+          "avg_equity": 0.6027,
+          "avg_ev": 40.33
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 13,
+      "board": "Th 8d 3c",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2381,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9998,
+          "Bet(30)": 0.0002
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3984,
+          "avg_ev": 17.93
+        },
+        "ip": {
+          "avg_equity": 0.6016,
+          "avg_ev": 42.07
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 14,
+      "board": "5c 4c 3h",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 100,
+        "exploitability": 0.2235,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9146,
+          "Bet(30)": 0.0854
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4267,
+          "avg_ev": 19.38
+        },
+        "ip": {
+          "avg_equity": 0.5733,
+          "avg_ev": 40.62
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 15,
+      "board": "Ah Qc 6s",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 60,
+        "exploitability": 0.2083,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.7767,
+          "Bet(30)": 0.2233
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4785,
+          "avg_ev": 28.94
+        },
+        "ip": {
+          "avg_equity": 0.5215,
+          "avg_ev": 31.06
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 16,
+      "board": "9s 9h 2d",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 100,
+        "exploitability": 0.2994,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.8221,
+          "Bet(30)": 0.1779
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4233,
+          "avg_ev": 22.91
+        },
+        "ip": {
+          "avg_equity": 0.5767,
+          "avg_ev": 37.09
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 17,
+      "board": "Ks Td 6c",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.2426,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.997,
+          "Bet(30)": 0.003
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.3886,
+          "avg_ev": 19.71
+        },
+        "ip": {
+          "avg_equity": 0.6114,
+          "avg_ev": 40.29
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 18,
+      "board": "Jd 7s 2h",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 90,
+        "exploitability": 0.196,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9999,
+          "Bet(30)": 0.0001
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4149,
+          "avg_ev": 19.46
+        },
+        "ip": {
+          "avg_equity": 0.5851,
+          "avg_ev": 40.54
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 19,
+      "board": "8h 6d 4s",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 110,
+        "exploitability": 0.2353,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.9834,
+          "Bet(30)": 0.0166
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4052,
+          "avg_ev": 17.92
+        },
+        "ip": {
+          "avg_equity": 0.5948,
+          "avg_ev": 42.08
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    },
+    {
+      "scenario": 1,
+      "scenario_name": "flop_cbet_single",
+      "id": 20,
+      "board": "Ac Ad 5c",
+      "config": {
+        "oop_range": "99+,AJs+,KQs,AQo+",
+        "ip_range": "TT+,AQs+,AKo",
+        "starting_pot": 60,
+        "effective_stack": 500,
+        "flop_bet": "50%",
+        "turn_bet": "50%",
+        "river_bet": "50%",
+        "raise": null
+      },
+      "solve": {
+        "max_iterations": 120,
+        "iterations_run": 60,
+        "exploitability": 0.2296,
+        "state": "completed"
+      },
+      "root": {
+        "player": 0,
+        "actions": [
+          "Check",
+          "Bet(30)"
+        ],
+        "strategy_avg": {
+          "Check": 0.6861,
+          "Bet(30)": 0.3139
+        }
+      },
+      "results": {
+        "oop": {
+          "avg_equity": 0.4618,
+          "avg_ev": 28.95
+        },
+        "ip": {
+          "avg_equity": 0.5382,
+          "avg_ev": 31.05
+        }
+      },
+      "verification": {
+        "oracle": "library (solve_oracle)",
+        "matches": true,
+        "diffs": []
+      }
+    }
+  ]
+}

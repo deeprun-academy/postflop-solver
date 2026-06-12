@@ -11,7 +11,7 @@ RUN_ENV := API_HOST=$(HOST) API_PORT=$(PORT) API_OUTPUT_DIR=$(OUTPUT_DIR)
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check install build run fmt lint clean
+.PHONY: help check install build run automate fmt lint clean
 
 help: ## Show this help
 	@echo "Postflop Solver API - available commands:"
@@ -40,6 +40,15 @@ run: build ## Build then start the server (Swagger at /swagger-ui/)
 	@mkdir -p $(OUTPUT_DIR)
 	@echo "Starting on http://$(HOST):$(PORT)  (Swagger: http://$(HOST):$(PORT)/swagger-ui/)"
 	$(RUN_ENV) ./target/release/$(PKG)
+
+automate: build ## Solve a scenario and verify each spot vs the library: make automate <1-5>
+	@cargo build --release --example solve_oracle
+	python3 scripts/automate.py $(filter-out $@,$(MAKECMDGOALS))
+
+# Let `make automate 2` pass the number as an argument: swallow any bare numeric
+# goal as a no-op so make does not error on it.
+%:
+	@:
 
 fmt: ## Format the API code
 	cargo fmt -p $(PKG)
